@@ -2,12 +2,7 @@ const byId = id => document.getElementById(id);
 const siteTitle = '林子文 · Design Portfolio';
 const byGroup = key => groups.find(group => group[0] === key);
 const byWork = id => works.find(work => work.id === id);
-const videoFolders = {
-  'poem.mp4': '02-诗窗视频',
-  'opera.mp4': '03-西厢记视频',
-  'symphony.mp4': '04-元境交响视频'
-};
-const imgPath = name => (videoFolders[name] || '01-图片与展板') + '/media/' + name;
+const imgPath = name => 'media/' + name;
 const routeTo = id => '#project/' + id;
 const mediaImg = (name, alt, lazy = true) => '<img src="'+imgPath(name)+'" alt="'+alt+'" '+(lazy?'loading="lazy" ':'')+'decoding="async">';
 const menu = byId('menu');
@@ -35,7 +30,7 @@ function renderDeck(work){
   const total = work.pages.length;
   const pageFigures = work.pages.map((label,index)=>{
     const n=String(index+1).padStart(2,'0');
-    const file='pages/'+work.id+'/'+n+'.webp';
+    const file='pages/'+(work.pageDirectory || work.id)+'/'+n+'.webp';
     return '<figure class="case-figure deck-page" id="folio-p'+n+'"><figcaption><b>'+n+' / '+String(total).padStart(2,'0')+'</b>'+label+'</figcaption><button type="button" data-image="'+file+'" data-caption="'+work.title+' · 第 '+(index+1)+' 页 · '+label+'" aria-label="放大第 '+(index+1)+' 页，'+label+'"><img width="2304" height="1296" src="'+imgPath(file)+'" alt="'+label+'" loading="'+(index===0?'eager':'lazy')+'"></button></figure>';
   }).join('');
   const options=work.pages.map((name,i)=>'<option value="'+String(i+1).padStart(2,'0')+'">'+(i+1)+' · '+name+'</option>').join('');
@@ -51,7 +46,7 @@ function renderCase(w){
   const rest=deck?[]:w.video?w.media:w.media.slice(1);
   const link=w.link?'<a class="case-action" href="'+imgPath(w.link[0])+'" target="_blank" rel="noopener">'+w.link[1]+'</a>':'';
   const info=w.boardOnly?'':'<div class="case-info"><dl class="facts">'+w.facts.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><div class="case-text"><h2>'+(w.heading||w.brief)+'</h2><p>'+w.text+'</p>'+(w.construction?'<h2 class="construction">装置构成</h2><p>'+w.construction+'</p>':'')+link+'</div></div>';
-  byId('casePage').innerHTML='<header class="case-intro"><nav class="crumb" aria-label="面包屑"><a href="#works">作品索引</a><span>/</span><a href="#works/'+g[0]+'">'+g[1]+'</a></nav><h1>'+w.title+'</h1><div lang="en" class="case-en">'+(w.subtitle||w.en)+'</div></header><div class="case-body">'+lead+info+(deck?renderDeck(w):'')+'<div class="media-grid">'+rest.map(m=>figure(m,m[0]==='poem-scene.webp'?'wide':'')).join('')+'</div></div><nav class="case-end" aria-label="切换作品"><a href="#works/'+g[0]+'">返回'+g[1]+'作品</a><a href="'+routeTo(next.id)+'"><small>下一个项目</small>'+next.title+'</a></nav>';
+  byId('casePage').innerHTML='<header class="case-intro"><nav class="crumb" aria-label="面包屑"><a href="#works">作品索引</a><span>/</span><a href="#works/'+g[0]+'">'+g[1]+'</a></nav><h1>'+w.title+'</h1><div lang="en" class="case-en">'+(w.subtitle||w.en)+'</div></header><div class="case-body" data-project="'+w.id+'">'+lead+info+(deck?renderDeck(w):'')+'<div class="media-grid">'+rest.map(m=>figure(m,m[0]==='poem-scene.webp'?'wide':'')).join('')+'</div></div><nav class="case-end" aria-label="切换作品"><a href="#works/'+g[0]+'">返回'+g[1]+'作品</a><a href="'+routeTo(next.id)+'"><small>下一个项目</small>'+next.title+'</a></nav>';
 }
 const viewer=byId('viewer');
 const scrollBox=viewer.querySelector('.viewer-body');
@@ -73,7 +68,7 @@ byId('closeViewer').addEventListener('click',()=>viewer.close());
 viewer.addEventListener('close',()=>{document.body.style.overflow=''});
 function route(){
   const [page,slug]=location.hash.slice(1).split('/');
-  const project=page==='project'&&byWork(slug==='pinggu'?'guanhe':slug);
+  const project=page==='project'&&byWork(['pinggu','guanhe'].includes(slug)?'before-ascent':slug);
   setMenu(false);if(viewer.open)viewer.close();
   byId('casePage').querySelectorAll('video').forEach(v=>v.pause());
   byId('homePage').hidden=!!project;byId('casePage').hidden=!project;

@@ -92,4 +92,8 @@ dialog{position:fixed;inset:0;padding:0;background:#151613;color:white;border:0;
 .resume-skills{margin:0;display:grid;grid-template-columns:145px 1fr;gap:8px 15px}.resume-skills dt{font-weight:550}.resume-skills dd{margin:0}
 @media(max-width:700px){.drift-stage{height:clamp(355px,60svh,550px)}.drift-heading h1{font-size:clamp(48px,10vw,77px)}.drift-heading p{font-size:12px;margin-top:16px}.drift-foot{gap:9px;padding:4px var(--pad) 17px;flex-wrap:wrap}.drift-foot em{font-size:16px}.drift-foot small{font-size:12px}.drift-foot button{padding:8px 9px;font-size:12px}.resume-head,.resume-row{grid-template-columns:1fr;gap:15px}.resume-head{padding-bottom:22px}.resume-row{padding-block:22px}.resume-skills{grid-template-columns:105px 1fr}.spot-shell{width:min(94vw,700px)}}
 
-.drift-tile.cover img{object-fit:cover}.drift-tile.cover[href="#project/guanhe"] img{object-fit:contain}
+.drift-tile.cover img{object-fit:cover}
+
+.case-body[data-project="before-ascent"] .case-figure.lead img{height:auto;max-height:none;display:block}
+.case-body[data-project="before-ascent"] .media-grid{grid-template-columns:1fr}
+.case-body[data-project="before-ascent"] .media-grid img{width:100%;height:auto;max-height:none;display:block}
